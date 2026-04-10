@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<title>Board Member 101 — SBB Community Management</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --deep:    #0b2e2c;
+    --forest:  #0f3c3a;
+    --pine:    #1a5c58;
+    --teal:    #2a8a85;
+    --aqua:    #3db8b1;
+    --mist:    #7dd6d2;
+    --pale:    #c2e4e2;
+    --foam:    #e4f4f3;
+    --light:   #f0f8f7;
+    --white:   #ffffff;
+    --ink:     #1a2e2e;
+    --slate:   #3a5a58;
+    --smoke:   #8eaeab;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Montserrat', sans-serif;
+    background: var(--light);
+    color: var(--ink);
+    min-height: 100vh;
+  }
+
+  /* ── GRADIENT RULE ── */
+  .rule {
+    height: 4px;
+    background: linear-gradient(90deg, var(--forest), var(--aqua), var(--mist), var(--aqua), var(--forest));
+  }
+
+  /* ── HERO ── */
+  .hero {
+    background: var(--forest);
+    position: relative;
+    overflow: hidden;
+    padding: 60px 48px 64px;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 80% at 90% 50%, rgba(61,184,177,0.08) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 60% at -10% 80%, rgba(125,214,210,0.06) 0%, transparent 60%);
+    pointer-events: none;
+  }
+
+  /* subtle diagonal line texture */
+  .hero::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: repeating-linear-gradient(
+      -55deg,
+      transparent,
+      transparent 40px,
+      rgba(255,255,255,0.015) 40px,
+      rgba(255,255,255,0.015) 41px
+    );
+    pointer-events: none;
+  }
+
+  .hero-inner {
+    position: relative;
+    z-index: 1;
+    max-width: 860px;
+    margin: 0 auto;
+  }
+
+  .hero-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 52px;
+  }
+
+  .logo-lockup {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .logo-mark {
+    height: 44px;
+    display: flex;
+    align-items: center;
+  }
+
+  .logo-mark img {
+    height: 44px;
+    width: auto;
+    display: block;
+  }
+
+  .logo-text-block {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .logo-name {
+    font-size: 13px;
+    font-weight: 600;
+    color: rgba(255,255,255,0.95);
+    letter-spacing: 1.5px;
+  }
+
+  .logo-tagline {
+    font-size: 9.5px;
+    color: var(--mist);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  .hero-badge {
+    border: 1px solid rgba(61,184,177,0.4);
+    background: rgba(61,184,177,0.1);
+    border-radius: 4px;
+    padding: 8px 16px;
+    text-align: right;
+  }
+
+  .hero-badge .badge-label {
+    font-size: 9px;
+    color: var(--mist);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 600;
+  }
+
+  .hero-badge .badge-val {
+    font-size: 12px;
+    color: var(--pale);
+    margin-top: 2px;
+  }
+
+  .hero-eyebrow {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--aqua);
+    margin-bottom: 14px;
+  }
+
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 62px;
+    font-weight: 300;
+    color: var(--white);
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    line-height: 1.0;
+    margin-bottom: 20px;
+  }
+
+  .hero-title em {
+    font-style: italic;
+    color: var(--mist);
+  }
+
+  .hero-sub {
+    font-size: 12.5px;
+    color: var(--pale);
+    line-height: 1.9;
+    max-width: 580px;
+    margin-bottom: 44px;
+  }
+
+  /* ── HERO STATS ROW ── */
+  .hero-stats {
+    display: flex;
+    gap: 0;
+    border: 1px solid rgba(61,184,177,0.25);
+    border-radius: 6px;
+    overflow: hidden;
+    background: rgba(255,255,255,0.05);
+    backdrop-filter: blur(8px);
+  }
+
+  .stat {
+    flex: 1;
+    padding: 18px 24px;
+    border-right: 1px solid rgba(61,184,177,0.2);
+  }
+
+  .stat:last-child { border-right: none; }
+
+  .stat-label {
+    font-size: 9px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--smoke);
+    margin-bottom: 6px;
+    font-weight: 600;
+  }
+
+  .stat-val {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 400;
+    color: var(--white);
+    letter-spacing: 1px;
+  }
+
+  .stat-note {
+    font-size: 10px;
+    color: var(--mist);
+    margin-top: 2px;
+  }
+
+  /* ── BODY ── */
+  .body {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 52px 48px;
+  }
+
+  /* ── SECTION LABEL ── */
+  .section-label {
+    font-size: 9.5px;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--pine);
+    border-bottom: 1.5px solid var(--teal);
+    padding-bottom: 5px;
+    margin-bottom: 20px;
+    display: inline-block;
+  }
+
+  /* ── WHO CARDS ── */
+  .who-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    margin-bottom: 48px;
+  }
+
+  .who-card {
+    background: var(--white);
+    border: 1px solid #c8e6e4;
+    border-top: 3px solid var(--aqua);
+    border-radius: 6px;
+    padding: 20px 18px;
+  }
+
+  .who-card.c2 { border-top-color: var(--pine); }
+  .who-card.c3 { border-top-color: var(--teal); }
+
+  .who-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--foam);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 12px;
+  }
+
+  .who-icon svg { width: 16px; height: 16px; }
+
+  .who-title {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--pine);
+    margin-bottom: 8px;
+  }
+
+  .who-desc {
+    font-size: 11.5px;
+    color: #445;
+    line-height: 1.7;
+  }
+
+  /* ── WHAT YOU'LL LEARN ── */
+  .learn-box {
+    background: var(--white);
+    border: 1px solid #c8e6e4;
+    border-left: 4px solid var(--pine);
+    border-radius: 6px;
+    padding: 28px 32px;
+    margin-bottom: 48px;
+  }
+
+  .learn-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 18px;
+  }
+
+  .learn-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 12px;
+    color: #334;
+    line-height: 1.6;
+  }
+
+  .learn-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--aqua);
+    flex-shrink: 0;
+    margin-top: 6px;
+  }
+
+  /* ── PRESENTER ── */
+  .presenter-row {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 20px;
+    align-items: center;
+    background: var(--foam);
+    border: 1px solid #c8e6e4;
+    border-radius: 6px;
+    padding: 20px 24px;
+    margin-bottom: 48px;
+  }
+
+  .presenter-avatar {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: var(--pine);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 400;
+    color: var(--mist);
+    letter-spacing: 1px;
+    flex-shrink: 0;
+  }
+
+  .presenter-name {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--pine);
+    margin-bottom: 3px;
+  }
+
+  .presenter-role {
+    font-size: 11px;
+    color: var(--teal);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    font-weight: 600;
+    margin-bottom: 5px;
+  }
+
+  .presenter-bio {
+    font-size: 11.5px;
+    color: #445;
+    line-height: 1.7;
+  }
+
+  /* ── REGISTRATION FORM CARD ── */
+  .reg-card {
+    background: var(--white);
+    border: 1px solid #c8e6e4;
+    border-radius: 8px;
+    overflow: hidden;
+    margin-bottom: 48px;
+  }
+
+  .reg-header {
+    background: var(--pine);
+    padding: 20px 28px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .reg-header h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 24px;
+    font-weight: 300;
+    color: var(--white);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  .reg-header .free-badge {
+    background: rgba(61,184,177,0.2);
+    border: 1px solid var(--aqua);
+    border-radius: 20px;
+    padding: 4px 14px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--mist);
+  }
+
+  .reg-body {
+    padding: 32px 28px;
+  }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .form-group label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--pine);
+  }
+
+  .form-group input,
+  .form-group select {
+    border: 1px solid #c8e6e4;
+    border-radius: 4px;
+    padding: 10px 14px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 12.5px;
+    color: var(--ink);
+    background: #fff;
+    transition: border-color 0.2s;
+    outline: none;
+    width: 100%;
+  }
+
+  .form-group input:focus,
+  .form-group select:focus {
+    border-color: var(--teal);
+    box-shadow: 0 0 0 3px rgba(61,184,177,0.1);
+  }
+
+  .form-full { grid-column: 1 / -1; }
+
+  .register-btn {
+    width: 100%;
+    background: var(--pine);
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    padding: 14px 24px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    cursor: pointer;
+    margin-top: 8px;
+    transition: background 0.2s, transform 0.1s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+  }
+
+  .register-btn:hover { background: var(--forest); }
+  .register-btn:active { transform: scale(0.99); }
+
+  .register-btn .btn-arrow {
+    font-size: 16px;
+    transition: transform 0.2s;
+  }
+
+  .register-btn:hover .btn-arrow { transform: translateX(3px); }
+
+  .zoom-note {
+    text-align: center;
+    margin-top: 16px;
+    font-size: 11px;
+    color: var(--smoke);
+  }
+
+  .zoom-note a {
+    color: var(--teal);
+    text-decoration: none;
+    font-weight: 600;
+  }
+
+  /* ── FOOTER ── */
+  .footer-thanks {
+    background: var(--forest);
+    padding: 24px 48px;
+    text-align: center;
+  }
+
+  .footer-thanks p {
+    font-size: 12px;
+    color: var(--pale);
+    line-height: 1.8;
+  }
+
+  .footer-thanks strong { color: var(--white); }
+
+  .footer-bar {
+    background: var(--deep);
+    padding: 16px 48px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .footer-bar .tagline {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 14px;
+    font-style: italic;
+    font-weight: 300;
+    color: rgba(255,255,255,0.7);
+    letter-spacing: 1.5px;
+  }
+
+  .footer-bar .site {
+    font-size: 10px;
+    color: var(--smoke);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-eyebrow { animation: fadeUp 0.5s ease both; }
+  .hero-title   { animation: fadeUp 0.6s 0.1s ease both; }
+  .hero-sub     { animation: fadeUp 0.6s 0.2s ease both; }
+  .hero-stats   { animation: fadeUp 0.6s 0.3s ease both; }
+
+  /* ── SUCCESS STATE ── */
+  .success-overlay {
+    display: none;
+    text-align: center;
+    padding: 40px 28px;
+  }
+
+  .success-icon {
+    width: 64px;
+    height: 64px;
+    background: var(--foam);
+    border: 2px solid var(--aqua);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+    font-size: 28px;
+  }
+
+  .success-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px;
+    font-weight: 400;
+    color: var(--pine);
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+  }
+
+  .success-msg {
+    font-size: 12.5px;
+    color: #445;
+    line-height: 1.8;
+    max-width: 420px;
+    margin: 0 auto;
+  }
+
+  @media (max-width: 640px) {
+    .hero { padding: 36px 24px 40px; }
+    .hero-title { font-size: 38px; }
+    .hero-top { flex-direction: column; gap: 20px; }
+    .hero-stats { flex-direction: column; }
+    .stat { border-right: none; border-bottom: 1px solid rgba(61,184,177,0.2); }
+    .stat:last-child { border-bottom: none; }
+    .body { padding: 36px 24px; }
+    .who-grid { grid-template-columns: 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+    .footer-bar { flex-direction: column; gap: 6px; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<div class="rule"></div>
+
+<!-- ── HERO ── -->
+<div class="hero">
+  <div class="hero-inner">
+
+    <div class="hero-top">
+      <div class="logo-lockup">
+        <div class="logo-mark"><img src="https://www.sbbmanagement.com/wp-content/uploads/2021/08/SBB-LOGO-WHITE.png" alt="SBB Community Management"/></div>
+      </div>
+      <div class="hero-badge">
+        <div class="badge-label">Session Type</div>
+        <div class="badge-val">Free · Monthly Webinar</div>
+      </div>
+    </div>
+
+    <div class="hero-eyebrow">Board Member Education Series</div>
+    <h1 class="hero-title">Board<br>Member <em>101</em></h1>
+    <p class="hero-sub">Build a solid foundation for serving your community. Whether you're brand new to the board or looking for a refresher, this session equips you with the clarity, confidence, and practical tools to lead effectively.</p>
+
+    <div class="hero-stats">
+      <div class="stat">
+        <div class="stat-label">When</div>
+        <div class="stat-val">First Tuesday</div>
+        <div class="stat-note">of every month</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">Time</div>
+        <div class="stat-val">6:30 PM</div>
+        <div class="stat-note">Central Time</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">Duration</div>
+        <div class="stat-val">~90 min</div>
+        <div class="stat-note">including Q&amp;A</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">Format</div>
+        <div class="stat-val">Live Zoom</div>
+        <div class="stat-note">Link sent after registration</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div class="rule"></div>
+
+<!-- ── BODY ── -->
+<div class="body">
+
+  <!-- WHO SHOULD ATTEND -->
+  <div class="section-label">Who should attend</div>
+  <div class="who-grid">
+    <div class="who-card">
+      <div class="who-icon">
+        <svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="8" cy="5" r="3" stroke="#1a5c58" stroke-width="1.5"/>
+          <path d="M2 14c0-3.314 2.686-6 6-6s6 2.686 6 6" stroke="#1a5c58" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="who-title">New Board Members</div>
+      <p class="who-desc">Just joined the board and ready to build a strong foundation from day one.</p>
+    </div>
+    <div class="who-card c2">
+      <div class="who-icon">
+        <svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M8 2l1.5 3 3.5.5-2.5 2.5.5 3.5L8 10l-3 1.5.5-3.5L3 5.5l3.5-.5z" stroke="#1a5c58" stroke-width="1.5" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="who-title">First-Time Attendees</div>
+      <p class="who-desc">Never had the chance to attend this training — now's the perfect time.</p>
+    </div>
+    <div class="who-card c3">
+      <div class="who-icon">
+        <svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M2 12l4-4 3 3 5-6" stroke="#1a5c58" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="who-title">Experienced Members</div>
+      <p class="who-desc">Seeking renewed clarity and a refresher on best practices for your role.</p>
+    </div>
+  </div>
+
+  <!-- WHAT YOU'LL LEARN -->
+  <div class="section-label">What you'll cover</div>
+  <div class="learn-box">
+    <p style="font-size:12.5px;color:#334;line-height:1.8;">This session walks you through the essentials of HOA board service — from legal responsibilities to community leadership skills you can apply right away.</p>
+    <div class="learn-grid">
+      <div class="learn-item"><div class="learn-dot"></div><span>Roles and responsibilities of board members</span></div>
+      <div class="learn-item"><div class="learn-dot"></div><span>Understanding HOA governing documents</span></div>
+      <div class="learn-item"><div class="learn-dot"></div><span>Board meeting procedures and best practices</span></div>
+      <div class="learn-item"><div class="learn-dot"></div><span>Financial oversight and budget basics</span></div>
+      <div class="learn-item"><div class="learn-dot"></div><span>Communicating effectively with homeowners</span></div>
+      <div class="learn-item"><div class="learn-dot"></div><span>Working with your management company</span></div>
+      <div class="learn-item"><div class="learn-dot"></div><span>Navigating conflict and difficult situations</span></div>
+      <div class="learn-item"><div class="learn-dot"></div><span>Fiduciary duties and liability protection</span></div>
+    </div>
+  </div>
+
+  <!-- PRESENTED BY -->
+  <div class="section-label">Presented by</div>
+  <div class="presenter-row">
+    <div class="presenter-avatar">SBB</div>
+    <div>
+      <div class="presenter-role">SBB Community Management</div>
+      <div class="presenter-name">Board Education Team</div>
+      <p class="presenter-bio">SBB's experienced community management professionals bring real-world expertise to every session — delivering practical, actionable guidance tailored specifically for HOA board members.</p>
+    </div>
+  </div>
+
+  <!-- REGISTRATION FORM -->
+  <div class="section-label">Reserve your spot</div>
+  <div class="reg-card">
+    <div class="reg-header">
+      <h3>Register Now</h3>
+      <span class="free-badge">Free to Attend</span>
+    </div>
+    <div class="reg-body" id="formWrap">
+      <form id="regForm" onsubmit="handleSubmit(event)">
+        <div class="form-row">
+          <div class="form-group">
+            <label>First Name *</label>
+            <input type="text" placeholder="Jane" required/>
+          </div>
+          <div class="form-group">
+            <label>Last Name *</label>
+            <input type="text" placeholder="Smith" required/>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Email Address *</label>
+            <input type="email" placeholder="jane@example.com" required/>
+          </div>
+          <div class="form-group">
+            <label>Community / HOA Name *</label>
+            <input type="text" placeholder="Sunset Ridge HOA" required/>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Your Role</label>
+            <select>
+              <option value="">Select your role...</option>
+              <option>President</option>
+              <option>Vice President</option>
+              <option>Secretary</option>
+              <option>Treasurer</option>
+              <option>Board Member at Large</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Preferred Session Month</label>
+            <select>
+              <option value="">Any upcoming session</option>
+              <option>May 2026</option>
+              <option>June 2026</option>
+              <option>July 2026</option>
+            </select>
+          </div>
+        </div>
+        <button type="submit" class="register-btn">
+          Complete Registration <span class="btn-arrow">→</span>
+        </button>
+      </form>
+      <p class="zoom-note">Zoom link will be emailed after registration. Already registered? <a href="https://sbbmanagement.zoom.us/webinar/register/WN_1VNFbxd3RkemATwdrKIxLQ" target="_blank">Go directly to Zoom →</a></p>
+    </div>
+
+    <div class="success-overlay" id="successMsg">
+      <div class="success-icon">✓</div>
+      <div class="success-title">You're Registered</div>
+      <p class="success-msg">Thank you! A confirmation with your Zoom link has been sent to your email. We look forward to seeing you at the session.</p>
+    </div>
+  </div>
+
+</div>
+
+  <!-- CONTACT -->
+  <div class="section-label">Contact us</div>
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:48px;">
+
+    <div style="background:#fff;border:1px solid #c8e6e4;border-top:3px solid #0f3c3a;border-radius:6px;padding:20px 18px;">
+      <div style="font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#3db8b1;margin-bottom:10px;">Houston</div>
+      <div style="font-size:12px;font-weight:600;color:#0f3c3a;margin-bottom:6px;">Houston Office</div>
+      <div style="font-size:11.5px;color:#445;line-height:1.8;margin-bottom:10px;">6630 Cypresswood Dr #100<br>Spring, TX 77379</div>
+      <a href="tel:2818576027" style="font-size:13px;font-weight:700;color:#1a5c58;text-decoration:none;display:flex;align-items:center;gap:6px;">
+        <svg width="13" height="13" viewBox="0 0 16 16" fill="none"><path d="M3 2h3l1.5 3.5-1.75 1.25C6.95 9.15 6.85 9.05 9 11.25L10.5 9.5 14 11v3c0 1.1-.9 2-2 2C5.4 16 0 10.6 0 4c0-1.1.9-2 2-2h1z" fill="#1a5c58"/></svg>
+        (281) 857-6027
+      </a>
+    </div>
+
+    <div style="background:#fff;border:1px solid #c8e6e4;border-top:3px solid #1a5c58;border-radius:6px;padding:20px 18px;">
+      <div style="font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#3db8b1;margin-bottom:10px;">Dallas</div>
+      <div style="font-size:12px;font-weight:600;color:#0f3c3a;margin-bottom:6px;">Dallas Office</div>
+      <div style="font-size:11.5px;color:#445;line-height:1.8;margin-bottom:10px;">12801 N. Central Expressway #1401<br>Dallas, TX 75243</div>
+      <a href="tel:9729602800" style="font-size:13px;font-weight:700;color:#1a5c58;text-decoration:none;display:flex;align-items:center;gap:6px;">
+        <svg width="13" height="13" viewBox="0 0 16 16" fill="none"><path d="M3 2h3l1.5 3.5-1.75 1.25C6.95 9.15 6.85 9.05 9 11.25L10.5 9.5 14 11v3c0 1.1-.9 2-2 2C5.4 16 0 10.6 0 4c0-1.1.9-2 2-2h1z" fill="#1a5c58"/></svg>
+        (972) 960-2800
+      </a>
+    </div>
+
+    <div style="background:#fff;border:1px solid #c8e6e4;border-top:3px solid #2a8a85;border-radius:6px;padding:20px 18px;">
+      <div style="font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#3db8b1;margin-bottom:10px;">Southlake</div>
+      <div style="font-size:12px;font-weight:600;color:#0f3c3a;margin-bottom:6px;">Southlake Office</div>
+      <div style="font-size:11.5px;color:#445;line-height:1.8;margin-bottom:10px;">1121 S. Carroll Ave #100<br>Southlake, TX 76092</div>
+      <a href="tel:8174821547" style="font-size:13px;font-weight:700;color:#1a5c58;text-decoration:none;display:flex;align-items:center;gap:6px;">
+        <svg width="13" height="13" viewBox="0 0 16 16" fill="none"><path d="M3 2h3l1.5 3.5-1.75 1.25C6.95 9.15 6.85 9.05 9 11.25L10.5 9.5 14 11v3c0 1.1-.9 2-2 2C5.4 16 0 10.6 0 4c0-1.1.9-2 2-2h1z" fill="#1a5c58"/></svg>
+        (817) 482-1547
+      </a>
+    </div>
+
+  </div>
+
+</div>
+
+<!-- FOOTER -->
+<div class="footer-thanks">
+  <p>Thank you for your willingness to <strong>lead, learn, and serve.</strong><br>
+  We look forward to supporting you and your community every step of the way.</p>
+</div>
+<div class="rule"></div>
+<div class="footer-bar">
+  <div class="tagline">Innovation + Experience = Peace of Mind</div>
+  <div class="site">sbbmanagement.com</div>
+</div>
+
+<script>
+  function handleSubmit(e) {
+    e.preventDefault();
+    document.getElementById('formWrap').style.display = 'none';
+    const s = document.getElementById('successMsg');
+    s.style.display = 'block';
+    s.style.animation = 'fadeUp 0.5s ease both';
+    // In production, redirect to actual Zoom registration:
+    // window.open('https://sbbmanagement.zoom.us/webinar/register/WN_1VNFbxd3RkemATwdrKIxLQ', '_blank');
+  }
+</script>
+
+</body>
+</html>
